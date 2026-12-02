@@ -2,6 +2,22 @@
 
 A repo for testing git stuff...
 
+<!-- markdown-toc-cli --prefix='- ' --indentation='  ' --minlevel=1 --maxlevel=6 -->
+
+- [z-git-stuff-test](#z-git-stuff-test)
+  - [gh action lock](#gh-action-lock)
+    - [Test 1: Initial setup](#test-1-initial-setup)
+    - [Test 2: changing the versions in action without updating locks](#test-2-changing-the-versions-in-action-without-updating-locks)
+      - [Annotations](#annotations)
+    - [Test 3: Adding new actions without locks](#test-3-adding-new-actions-without-locks)
+    - [Test 4: dependabot and action locks](#test-4-dependabot-and-action-locks)
+      - [Important limitations](#important-limitations)
+  - [Keeping gh action-lock updated](#keeping-gh-action-lock-updated)
+  - [pre-commit and gh action-locks](#pre-commit-and-gh-action-locks)
+  - [sources](#sources)
+
+<!-- markdown-toc-cli-end -->
+
 ## gh action lock
 
 Short and sweet:
@@ -194,6 +210,11 @@ Error: Process completed with exit code 1.
 Theory is then that dependabot should pick up the old versions and bump them up,
 and also update the lockfile so that the check-action doesn't fail.
 
+#### Important limitations
+
+- Existing lockfile entries: Dependabot regenerates the corresponding entries when updating an action.
+- New workflows: Dependabot does not automatically add workflows that haven't been onboarded into the lockfile.
+
 ## Keeping gh action-lock updated
 
 ```bash
@@ -208,9 +229,26 @@ gh extension upgrade actions-lock
 ✓ Successfully checked extension upgrades
 ```
 
+## pre-commit and gh action-locks
+
+Adding this to your `.pre-commit-config.yaml` will catch any verification errors:
+
+```yaml
+  - repo: local
+    hooks:
+      - id: gh-actions-lock
+        name: Verify GitHub Actions lockfile
+        entry: gh actions-lock --verify-local
+        language: system
+        pass_filenames: false
+        files: ^\.github/workflows/
+```
+
+Also [jactionlint](https://github.com/jdx/jactionlint) will verify gh action-locks
+
 -----
 
-sources:
+## sources
 
 - <https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/>
 - [^1]<https://hugovk.dev/blog/2026/lock-github-actions/>

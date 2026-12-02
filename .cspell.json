@@ -37,6 +37,8 @@
     "conds",
     "conftest",
     "controltower",
+    "dbot",
+    "devplatform",
     "direnv",
     "docstrings",
     "envrc",
@@ -78,6 +80,7 @@
     "stringnotlike",
     "testpaths",
     "testprofile",
-    "unmarshal"
+    "unmarshal",
+    "varcon"
   ]
 }

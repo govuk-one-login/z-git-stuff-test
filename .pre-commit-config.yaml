@@ -138,6 +138,15 @@ repos:
     hooks:
       - id: gitleaks
 
+  - repo: local
+    hooks:
+      - id: gh-actions-lock
+        name: Verify GitHub Actions lockfile
+        entry: gh actions-lock --verify-local
+        language: system
+        pass_filenames: false
+        files: ^\.github/workflows/
+
   # - repo: local
   #   hooks:
   #     # Full test suite. Uses the project's uv virtualenv (.venv) if it exists, otherwise the pytest on the PATH
