@@ -120,7 +120,71 @@ Error: Process completed with exit code 1.
 
 ### Test 3: Adding new actions without locks
 
-This should fail
+This is failing (as it should):
+
+<details>
+<summary>verify-lockfiles action</summary>
+
+```bash
+Run gh actions-lock --verify
+  gh actions-lock --verify
+  shell: /usr/bin/bash -e {0}
+  env:
+    GH_TOKEN: ***
+Scanning 6 workflows
+4 actions are pinned to a bare SHA without a tag ref
+↳ run `gh actions-lock` to pin to tagged releases
+4 of 6 workflows failed
+✗ Not pinned actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  used in workflow but not pinned in lockfile (actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1)
+  see: https://github.com/github/gh-actions-lock/blob/main/docs/troubleshooting.md#not-pinned
+✗ Not pinned actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  used in workflow but not pinned in lockfile (actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1)
+  see: https://github.com/github/gh-actions-lock/blob/main/docs/troubleshooting.md#not-pinned
+✗ Not pinned actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  used in workflow but not pinned in lockfile (actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1)
+  see: https://github.com/github/gh-actions-lock/blob/main/docs/troubleshooting.md#not-pinned
+  ↳ .github/workflows/actionlint.yml
+  ↳ .github/workflows/jactionlint.yml
+  ↳ .github/workflows/prek.yml
+✗ Not pinned raven-actions/actionlint@3d39aea434753780c3b3d4a1a31c854b4dbf49d7
+  used in workflow but not pinned in lockfile (raven-actions/actionlint@3d39aea434753780c3b3d4a1a31c854b4dbf49d7)
+  see: https://github.com/github/gh-actions-lock/blob/main/docs/troubleshooting.md#not-pinned
+  ↳ .github/workflows/actionlint.yml
+✗ Not pinned jdx/jactionlint@72c00452809bcca05b8bc12acdcf15dd7a9c1c5e
+  used in workflow but not pinned in lockfile (jdx/jactionlint@72c00452809bcca05b8bc12acdcf15dd7a9c1c5e)
+  see: https://github.com/github/gh-actions-lock/blob/main/docs/troubleshooting.md#not-pinned
+  ↳ .github/workflows/jactionlint.yml
+✗ Not pinned j178/prek-action@7b101f8338a08d2bd6fdb3625e4e7692428763a3
+  used in workflow but not pinned in lockfile (j178/prek-action@7b101f8338a08d2bd6fdb3625e4e7692428763a3)
+  see: https://github.com/github/gh-actions-lock/blob/main/docs/troubleshooting.md#not-pinned
+  ↳ .github/workflows/prek.yml
+✗ Ref changed actions/checkout@v6.1.0
+  workflow uses ref "v6.1.0" but lockfile pins "v5.1.0"
+  see: https://github.com/github/gh-actions-lock/blob/main/docs/troubleshooting.md#ref-changed
+  ↳ .github/workflows/simple1.yml
+✗ Unused lockfile entry actions/checkout@v5.1.0
+  lockfile pins actions/checkout@v5.1.0 but no uses: in this workflow references it
+  see: https://github.com/github/gh-actions-lock/blob/main/docs/troubleshooting.md#stale
+  ↳ .github/workflows/simple1.yml
+Re-run without --verify to apply fixes.
+Run log: /home/runner/.cache/gh-actions-lock/logs/run-20261202-105913-1601629910.json
+Error: Process completed with exit code 1.
+```
+
+</details>
+
+<details>
+<summary>prek / jactionlint action</details>
+
+```bash
+Error: action "actions/checkout@v6.1.0" is not in .github/workflows/actions.lock for this workflow, which pins actions/checkout at "v5.1.0". the ref was changed after the lock file was written. run `gh actions-lock` to lock the new ref
+Error: action "actions/checkout@v6.1.0" must be pinned to a full-length commit SHA like "{owner}/{repo}@{sha}" because the "unpinned-uses" rule is enabled
+Error: "actions/checkout@v5.1.0" is listed for the workflow ".github/workflows/simple1.yml" but the workflow does not use it. run `gh actions-lock` to prune the entry
+Error: Process completed with exit code 1.
+```
+
+</details>
 
 ### Test 4: dependabot and action locks
 
