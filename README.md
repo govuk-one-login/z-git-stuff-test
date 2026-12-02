@@ -76,7 +76,47 @@ git add github/workflows/actions.lock
 
 ### Test 2: changing the versions in action without updating locks
 
-This should fail
+This is failing (as it should):
+
+<details>
+<summary>`simple1` workflow</summary>
+
+### Annotations
+
+1 error
+
+```bash
+Invalid lockfile: .github/workflows/actions.lock#L1
+The lockfile is missing `actions/checkout@v6.1.0`. Regenerate it by running `gh actions-lock`.
+```
+
+</details>
+
+<details>
+<summary>`verify-lockfiles` action</summary>
+
+```bash
+Run gh actions-lock --verify
+  gh actions-lock --verify
+  shell: /usr/bin/bash -e {0}
+  env:
+    GH_TOKEN: ***
+Scanning 3 workflows
+1 of 3 workflows failed
+✗ Ref changed actions/checkout@v6.1.0
+  workflow uses ref "v6.1.0" but lockfile pins "v5.1.0"
+  see: https://github.com/github/gh-actions-lock/blob/main/docs/troubleshooting.md#ref-changed
+  ↳ .github/workflows/simple1.yml
+✗ Unused lockfile entry actions/checkout@v5.1.0
+  lockfile pins actions/checkout@v5.1.0 but no uses: in this workflow references it
+  see: https://github.com/github/gh-actions-lock/blob/main/docs/troubleshooting.md#stale
+  ↳ .github/workflows/simple1.yml
+Re-run without --verify to apply fixes.
+Run log: /home/runner/.cache/gh-actions-lock/logs/run-20261202-103833-2819092068.json
+Error: Process completed with exit code 1.
+```
+
+</details>
 
 ### Test 3: Adding new actions without locks
 
