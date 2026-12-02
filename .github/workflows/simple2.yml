@@ -1,0 +1,40 @@
+name: simple2
+run-name: simple2
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    # # Sequence of patterns matched against refs/heads
+    # branches:
+    #   - main
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: simple2
+    runs-on: ubuntu-slim
+    # runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+      - run: |
+          echo "Hello world! simple2"
+          echo '-----'
+          env | sort
+          echo '-----'
+        shell: bash
+      # - uses: actions/setup-node@v4
+      #   with:
+      #     node-version: '20'
+      # - run: npm install -g bats
+      # - run: bats -v
