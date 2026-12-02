@@ -12,7 +12,7 @@ gh actions-lock
 git add github/workflows/actions.lock
 ```
 
-### Initial setup
+### Test 1: Initial setup
 
 1. Create a couple of simple actions that uses `action/checkout@5` and `action/checkout@6`
 2. Add gh-action-lock to `gh` and create the `actions.lock` file
@@ -74,7 +74,15 @@ git add github/workflows/actions.lock
 3. Add a github action to check/verify the locking (see [^1])
 4. Add, commit and push
 
-### Testing dependabot and action locks
+### Test 2: changing the versions in action without updating locks
+
+This should fail
+
+### Test 3: Adding new actions without locks
+
+This should fail
+
+### Test 4: dependabot and action locks
 
 1. Add dependabot `github-actions` ecosystem into the mix.
 2. Add, commit and push
@@ -82,15 +90,7 @@ git add github/workflows/actions.lock
 Theory is then that dependabot should pick up the old versions and bump them up,
 and also update the lockfile so that the check-action doesn't fail.
 
-### Testing changing the versions in action without updating locks
-
-This should fail
-
-### Testing adding new actions without locks
-
-This should fail
-
-### Keeping gh action-lock updated
+## Keeping gh action-lock updated
 
 ```bash
 ...
