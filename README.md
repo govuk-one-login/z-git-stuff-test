@@ -79,7 +79,7 @@ git add github/workflows/actions.lock
 This is failing (as it should):
 
 <details>
-<summary>`simple1` workflow</summary>
+<summary>simple1 action</summary>
 
 #### Annotations
 
@@ -93,7 +93,7 @@ The lockfile is missing `actions/checkout@v6.1.0`. Regenerate it by running `gh 
 </details>
 
 <details>
-<summary>`verify-lockfiles` action</summary>
+<summary>verify-lockfiles action</summary>
 
 ```bash
 Run gh actions-lock --verify
