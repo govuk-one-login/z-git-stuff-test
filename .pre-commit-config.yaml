@@ -1,0 +1,153 @@
+# Install once:  pre-commit install --install-hooks && pre-commit install --hook-type pre-push
+# Run on everything:  pre-commit run --all-files
+# Update pinned versions:  pre-commit autoupdate --freeze
+minimum_pre_commit_version: "3.2.0"
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      # - id: mixed-line-ending
+      #  args: [--fix=lf]
+      # - id: double-quote-string-fixer
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+      # Removes UTF-8 BOM byte-order-marker
+      - id: fix-byte-order-marker
+      # Secrets
+      # - id: detect-aws-credentials
+      - id: detect-private-key
+      # Python
+      - id: check-ast
+      - id: check-docstring-first
+      - id: check-builtin-literals
+      - id: requirements-txt-fixer
+      # Filetypes
+      # Leave this to yamllint
+      - id: check-yaml
+      - id: check-json
+      # - id: pretty-format-json
+      - id: check-toml
+      - id: check-xml
+      # Files
+      - id: check-illegal-windows-names
+      - id: check-case-conflict
+      - id: check-symlinks
+      - id: destroyed-symlinks
+      # Repo
+      - id: check-added-large-files
+      - id: forbid-submodules
+      - id: forbid-new-submodules
+      - id: check-merge-conflict
+      # - id: no-commit-to-branch
+      #   args: [--branch, main]
+
+  - repo: https://github.com/adrienverge/yamllint
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530  # frozen: v1.38.0
+    hooks:
+      # Rules are configured in .yamllint (which excludes .github/workflows, covered by the GitHub Actions linters).
+      - id: yamllint
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: d4df4cec471ce155946474590d7b95920f623ccb  # frozen: v0.24.2
+    hooks:
+      # Rules are configured in .markdownlint-cli2.yaml (line length follows .editorconfig: 120).
+      - id: markdownlint-cli2
+        name: markdownlint
+
+  - repo: https://github.com/codespell-project/codespell
+    rev: 57b21406f092110c18776e39b0bda50d37c945c8  # frozen: v2.4.3
+    hooks:
+      # Settings in .codespellrc.
+      - id: codespell
+
+  - repo: https://github.com/crate-ci/typos
+    rev: 276087d9a4f06398b3e04825487805e2d7375888  # frozen: v1.52.2
+    hooks:
+      # Settings in _typos.toml. Report only: the hook default (--write-changes) would rewrite files.
+      - id: typos
+        args: [--force-exclude]
+
+  - repo: https://github.com/streetsidesoftware/cspell-cli
+    rev: 30de585c7ffa37640fa93b739f9cb442bbaad235  # frozen: v10.5.0
+    hooks:
+      # Settings and the project word list in cspell.json.
+      - id: cspell
+        args: ['--config', '.cspell.json']
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # frozen: v0.17.6
+    hooks:
+      - id: ruff-check
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: a6564f5d57444e123433a5c9af733e3975c77229  # frozen: v0.11.0.1-1
+    hooks:
+      - id: shellcheck
+        args: [--severity=warning]
+
+  # https://github.com/zizmorcore/zizmor
+  # zizmor is a static analysis tool for CI/CD systems.
+  - repo: https://github.com/Mateusz-Grzelinski/actionlint-py
+    rev: 805f85e558841bf4d852335e036b33d2b26be1cc  # frozen: v1.7.12.25
+    hooks:
+      # actionlint as a Python wheel: no Go toolchain or Docker needed.
+      - id: actionlint
+        name: actionlint-py
+        # The wrapper turns an empty shellcheck --format=json output into valid empty JSON, which actionlint
+        # would otherwise reject ("could not parse JSON output from shellcheck").
+        args: [-shellcheck, .github/scripts/shellcheck-wrapper.sh]
+        # actionlint-py does not ship shellcheck; add it so the wrapper always finds one (same release as the
+        # shellcheck hook below).
+        additional_dependencies: [shellcheck-py==0.11.0.1]
+
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: a76b92851fc9eede9f9bc4073eb55202f34eb0df  # frozen: 0.39.0
+    hooks:
+      - id: check-github-workflows
+      - id: check-dependabot
+      - id: check-jsonschema
+        name: check-markdownlint-cli2
+        files: ^\.markdownlint-cli2\.ya?ml$
+        args:
+          - --schemafile
+          - https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/main/schema/markdownlint-cli2-config-schema.json
+
+  - repo: https://github.com/jdx/jactionlint
+    rev: 72c00452809bcca05b8bc12acdcf15dd7a9c1c5e  # frozen: v2.6.0
+    hooks:
+      # actionlint fork with extra security and policy rules; this variant bundles shellcheck, so results match CI.
+      - id: jactionlint-shellcheck
+        name: jactionlint
+        # Same wrapper as for actionlint; it finds the bundled shellcheck of this hook on the PATH.
+        args: [--shellcheck=.github/scripts/shellcheck-wrapper.sh]
+
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    # Zizmor version.
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
+    hooks:
+      # Run the linter.
+      - id: zizmor
+        args: [--no-progress, --fix]
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # frozen: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  # - repo: local
+  #   hooks:
+  #     # Full test suite. Uses the project's uv virtualenv (.venv) if it exists, otherwise the pytest on the PATH
+  #     # (i.e. your active virtualenv); either way the project's dependencies must be installed there.
+  #     - id: pytest
+  #       name: pytest
+  #       # entry: bash -c 'if [ -x .venv/bin/python3 ]; then source .venv/bin/activate && env python3 -m pytest -q; else exec pytest -q; fi'
+  #       entry: bash -c 'if [ -x .venv/bin/python3 ]; then source .venv/bin/activate && uv run pytest ; else exec pytest -q; fi'
+  #       # entry: pytest -q
+  #       language: system
+  #       pass_filenames: false
+  #       always_run: true
+  #       # stages: [pre-push]

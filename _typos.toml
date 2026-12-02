@@ -1,0 +1,8 @@
+# typos configuration, see https://github.com/crate-ci/typos/blob/master/docs/reference.md
+[files]
+# .kiro holds agent configuration; uv.lock and htmlcov are generated.
+extend-exclude = [".kiro/", "uv.lock", "htmlcov/", ".venv*/"]
+
+[default.extend-words]
+# AWS service names that look like typos.
+braket = "braket"

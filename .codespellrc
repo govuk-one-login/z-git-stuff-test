@@ -1,0 +1,5 @@
+[codespell]
+# .kiro holds agent configuration; uv.lock and htmlcov are generated.
+skip = .git,.venv*,htmlcov,uv.lock,.kiro
+# AWS service names that look like typos.
+ignore-words-list = braket

@@ -1,0 +1,21 @@
+---
+#  markdownlint-cli2 configuration,
+#  see https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/main/schema/markdownlint-cli2-config-schema.json
+
+config:
+  default: true
+  MD013:                # line length, in step with max_line_width in .editorconfig
+    line_length: 120
+    code_blocks: false  # long commands in examples are fine
+    tables: false       # the sample table has long rows
+  MD033:
+    allowed_elements:
+      - details
+      - summary
+  MD060: false  # table pipes need not line up: the tables here have very long cells
+
+# .kiro/ holds agent configuration and steering files that are not part of the documentation.
+ignores:
+  - ".kiro/**"
