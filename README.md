@@ -252,4 +252,4 @@ Also [jactionlint](https://github.com/jdx/jactionlint) will verify gh action-loc
 
 <https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/>
 
-[^1] <https://hugovk.dev/blog/2026/lock-github-actions/>
+[^1]: <https://hugovk.dev/blog/2026/lock-github-actions/>
