@@ -54,6 +54,8 @@
     "lessthan",
     "lessthanequals",
     "lockfiles",
+    "maxlevel",
+    "minlevel",
     "multiaccountsetup",
     "networkmanager",
     "notequals",

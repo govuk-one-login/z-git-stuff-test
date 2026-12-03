@@ -4,6 +4,40 @@
 minimum_pre_commit_version: "3.2.0"
 
 repos:
+  - repo: local
+    hooks:
+      # This ensures pre-commit is kept up to date
+      # also done in dependabot ecosystem pre-commit
+      - id: auto-update-pre-commit
+        name: auto-update-pre-commit
+        pass_filenames: false
+        verbose: true
+        language: system
+        # Update if older than 3 days
+        entry: |
+          bash -c '
+            days=7
+            if ${CI:-false} ; then
+              echo "Skip updating when run in CI"
+              exit 0
+            fi
+            if [[ $(( $( date +'%s')  - $( stat -f '%m' .pre-commit-config.yaml 2>/dev/null || stat --format '%Y' .pre-commit-config.yaml 2>/dev/null || echo "$(( 9*10**9 ))"  ) )) -gt $(( 3600 * 24 * ${days} )) ]] ; then
+              echo "Updating pre-commit, as older than ${days} days"
+              prek update --freeze --cooldown-days "${days}" 2>/dev/null || pre-commit autoupdate
+            else
+              echo "Not updating pre-commit, as < ${days} days old"
+            fi
+            '
+      - id: force-update-pre-commit
+        # prek run force-update-pre-commit --hook-stage manual
+        name: force-update-pre-commit
+        entry: prek update --freeze --cooldown-days 7
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [manual]
+
+
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
     hooks:
