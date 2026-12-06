@@ -53,22 +53,26 @@ updates:
   #   patterns:
   #     - "*"
 
-  - package-ecosystem: "github-actions"
-    directory: "/.github"
+  - package-ecosystem: "github-actions"  # zizmor: ignore[dependabot-cooldown] Updates should be available immediately
+    directory: "/"
     # multi-ecosystem-group: "infrastructure"
     schedule:
       interval: "daily"
-    labels: ["dependencies"]
     open-pull-requests-limit: 3
-    target-branch: "main"
-    commit-message:
-      prefix: "dbot/fix"
-      # prefix-development: "dbot/chore"
-      include: "scope" # Append (deps) or (deps-dev) to prefix
+    # labels: ["dependencies"]
+    # target-branch: "main"
+    # commit-message:
+    #   prefix: "dbot/fix"
+    #   # prefix-development: "dbot/chore"
+    #   include: "scope" # Append (deps) or (deps-dev) to prefix
+    # cooldown:
+    #   default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
     cooldown:
       default-days: 7
-    patterns:
-      - "*"
 
   # - package-ecosystem: "pre-commit"
   #   directory: "/"
