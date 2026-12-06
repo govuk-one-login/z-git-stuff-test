@@ -1,0 +1,6 @@
+---
+# https://jactionlint.jdx.dev/ignore
+paths:
+  ".github/dependabot.yml":
+    ignore:
+      - dependabot-cooldown
