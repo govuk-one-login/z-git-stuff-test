@@ -2,3 +2,6 @@
 rules:
   dependabot-cooldown:
     disable: true
+  unpinned-uses:
+    ignore:
+      - simple3.yaml

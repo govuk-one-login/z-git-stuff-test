@@ -3,6 +3,13 @@
 # Update pinned versions:  pre-commit autoupdate --freeze
 minimum_pre_commit_version: "3.2.0"
 
+fail_fast: true
+default_install_hook_types: [commit-msg, pre-commit]
+# https://safeguard.sh/resources/blog/keep-git-hooks-fast-stages-and-manual-hooks
+
+# Omitting default_stages means all supported stages.
+# default_stages: [pre-commit]
+
 repos:
   - repo: local
     hooks:
@@ -14,13 +21,20 @@ repos:
         verbose: true
         language: system
         # Update if older than 3 days
+        # Update if older than 3 days (uses last commit timestamp)
         entry: |
           bash -c '
             days=7
-            if ${CI:-false} ; then
+            if [[ -n "${CI:-}" ]] ; then
               echo "Skip updating when run in CI"
               exit 0
             fi
+
+            # last_commit_epoch=$(git log -1 --format=%ct -- .pre-commit-config.yaml)
+            # now_epoch=$(date +%s)
+            # if [[ $(( now_epoch - last_commit_epoch )) -gt $(( 3600 * 24 * 3 )) ]]; then
+
+            # shellcheck disable=SC2312
             if [[ $(( $( date +'%s')  - $( stat -f '%m' .pre-commit-config.yaml 2>/dev/null || stat --format '%Y' .pre-commit-config.yaml 2>/dev/null || echo "$(( 9*10**9 ))"  ) )) -gt $(( 3600 * 24 * ${days} )) ]] ; then
               echo "Updating pre-commit, as older than ${days} days"
               prek update --freeze --cooldown-days "${days}" 2>/dev/null || pre-commit autoupdate

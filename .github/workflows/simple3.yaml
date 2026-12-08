@@ -1,0 +1,36 @@
+name: simple3
+run-name: simple3
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    # # Sequence of patterns matched against refs/heads
+    # branches:
+    #   - main
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: simple3
+    runs-on: ubuntu-slim
+    # runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the repository
+        # jactionlint ignore=unpinned-uses
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          echo "Hello world! simple3"
+          echo '-----'
+          env | sort
+          echo '-----'
+        shell: bash
