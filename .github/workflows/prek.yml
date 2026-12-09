@@ -1,0 +1,63 @@
+# Runs the hooks in .pre-commit-config.yaml with prek (a fast, drop-in pre-commit runner) on every file.
+name: prek
+
+# WHEN THIS WORKFLOW RUNS, AND WHICH CODE IT RUNS
+#
+# Three triggers; in each case the workflow file itself and the repository files it checks out come from the same
+# commit, so "which branch" is decided by the trigger:
+#
+#   pull_request       BEFORE merge. Runs for every pull request (any target branch) when it is opened or reopened and
+#                      on every new push to the PR branch. It runs the version of this workflow file from the PR's
+#                      merge ref (refs/pull/<number>/merge: the PR branch merged into its target branch) and checks out
+#                      that same merge commit. So a change to this workflow, or to the hooks in .pre-commit-config.yaml,
+#                      takes effect in the PR that makes it, before anything is merged. Pull requests from forks run
+#                      with a read-only token and no secrets. If the PR has merge conflicts, nothing runs.
+#   push to main       AFTER merge. A merged PR is a push to main, so this runs the workflow file from main and checks
+#                      out the new main commit. It confirms that main itself is healthy. Pushes to any other branch do
+#                      not trigger it (branches: [main]); a PR branch is covered by pull_request instead, so a PR does
+#                      not run the workflow twice.
+#   workflow_dispatch  MANUAL. Started by hand from the Actions tab, `gh workflow run` or the API. It runs the workflow
+#                      file and code of the branch (or tag) chosen when starting it, by default the default branch.
+#
+# Not used on purpose: pull_request_target. That event runs the workflow from main, with a privileged token, but
+# against a pull request's (untrusted) code, which is a known way to leak secrets.
+#
+# The third-party actions used below are pinned to commit SHAs, so they run exactly that version whichever branch
+# triggered the workflow.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: no permissions by default, each job asks for what it needs.
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  prek:
+    name: prek (pre-commit hooks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run prek
+        uses: j178/prek-action@7b101f8338a08d2bd6fdb3625e4e7692428763a3 # v3.1.1
+        with:
+          # Newest prek release known to the action, with a checksum bundled in the (pinned) action.
+          prek-version: latest-known
+        env:
+          # pytest has its own workflow (pytest.yml), so skip the local pytest hook here.
+          SKIP: pytest
+          # The hooks come from the pull request's own .pre-commit-config.yaml, i.e. they are code the PR author
+          # controls. So no token is passed to this step; zizmor therefore runs its offline audits only.
+          ZIZMOR_OFFLINE: "true"
