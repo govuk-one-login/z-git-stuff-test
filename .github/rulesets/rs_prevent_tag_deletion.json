@@ -1,5 +1,5 @@
 {
-  "name": "Prevent tag deletion",
+  "name": "rs_prevent_tag_deletion",
   "target": "tag",
   "enforcement": "active",
   "conditions": {
