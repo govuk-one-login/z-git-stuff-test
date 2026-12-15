@@ -215,6 +215,20 @@ and also update the lockfile so that the check-action doesn't fail.
 - Existing lockfile entries: Dependabot regenerates the corresponding entries when updating an action.
 - New workflows: Dependabot does not automatically add workflows that haven't been onboarded into the lockfile.
 
+
+#### Observations
+
+It works, but it's picky.
+
+For `package-ecosystem: "github-actions"` the following `directory` setting gives different results:
+
+| Directory | Result |
+| --- | --- |
+| / | Updates all workflows, both locked in lockfile and not, and also the lockfile itself |
+| /.github | Will **NOT** update any workflows or lockfile |
+| /.github/workflows | Updates all workflows, both locked in lockfile and not, and also the lockfile itself |
+
+
 ## Keeping gh action-lock updated
 
 ```bash
