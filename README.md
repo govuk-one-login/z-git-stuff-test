@@ -12,6 +12,7 @@ A repo for testing git stuff...
     - [Test 3: Adding new actions without locks](#test-3-adding-new-actions-without-locks)
     - [Test 4: dependabot and action locks](#test-4-dependabot-and-action-locks)
       - [Important limitations](#important-limitations)
+      - [Observations](#observations)
   - [Keeping gh action-lock updated](#keeping-gh-action-lock-updated)
   - [pre-commit and gh action-locks](#pre-commit-and-gh-action-locks)
   - [sources](#sources)
