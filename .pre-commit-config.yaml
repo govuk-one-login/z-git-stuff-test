@@ -153,7 +153,7 @@ repos:
         additional_dependencies: [shellcheck-py==0.11.0.1]
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: a76b92851fc9eede9f9bc4073eb55202f34eb0df  # frozen: 0.39.0
+    rev: 5cd68003238a7d47422b94d96a5fa492667cc92c  # frozen: 0.40.0
     hooks:
       - id: check-github-workflows
       - id: check-dependabot
@@ -165,7 +165,7 @@ repos:
           - https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/main/schema/markdownlint-cli2-config-schema.json
 
   - repo: https://github.com/jdx/jactionlint
-    rev: 72c00452809bcca05b8bc12acdcf15dd7a9c1c5e  # frozen: v2.6.0
+    rev: 78d575f30adb2ba976bff105df28d1c152f2b14e  # frozen: v2.7.1
     hooks:
       # actionlint fork with extra security and policy rules; this variant bundles shellcheck, so results match CI.
       - id: jactionlint-shellcheck
